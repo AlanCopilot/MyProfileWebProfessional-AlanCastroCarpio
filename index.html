@@ -120,21 +120,70 @@
             background: linear-gradient(180deg, #00f5d4 0%, #3b82f6 35%, #9b5de5 70%, #ff2a5f 100%);
         }
 
-        /* Scrollbar personalizada */
-        ::-webkit-scrollbar {
-            width: 8px;
+        /* Ocultar la barra de desplazamiento nativa en todos los navegadores para evitar que Chrome Android/Windows la oculte */
+        html, body {
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE y Edge antiguo */
         }
-        ::-webkit-scrollbar-track {
-            background: #04050d;
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera, Android WebView */
+            width: 0;
+            height: 0;
         }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #3b82f6, #9b5de5, #ff2a5f);
+
+        /* Riel y Pulgar de Scrollbar Neón Permanente en el Borde Derecho (Siempre visible en cualquier pantalla) */
+        #neon-scroll-rail {
+            position: fixed;
+            right: 3px;
+            top: 8px;
+            bottom: 8px;
+            width: 6px;
             border-radius: 9999px;
+            background: rgba(11, 15, 34, 0.82);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 9999;
+            cursor: pointer;
+            touch-action: none;
+            box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.65);
+            transition: width 0.2s ease, border-color 0.2s ease;
+        }
+
+        #neon-scroll-rail:hover,
+        #neon-scroll-rail.dragging {
+            width: 8px;
+            border-color: rgba(0, 245, 212, 0.55);
+        }
+
+        #neon-scroll-thumb {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 64px;
+            min-height: 44px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #00f5d4 0%, #3b82f6 28%, #9b5de5 55%, #f15bb5 80%, #ff2a5f 100%);
+            box-shadow:
+                0 0 12px rgba(0, 245, 212, 0.65),
+                0 0 18px rgba(241, 91, 181, 0.5),
+                inset 0 0 4px rgba(255, 255, 255, 0.45);
+            cursor: grab;
+            will-change: transform, height;
+            transition: filter 0.2s ease;
+        }
+
+        #neon-scroll-rail.dragging #neon-scroll-thumb,
+        #neon-scroll-thumb:active {
+            cursor: grabbing;
+            filter: brightness(1.18);
         }
 
         /* Estilos para impresión / exportar CV limpio */
         @media print {
-            #circuitCanvas, .no-print {
+            #circuitCanvas, #neon-scroll-rail, .no-print {
                 display: none !important;
             }
             body {
@@ -149,6 +198,11 @@
     </style>
 </head>
 <body class="cyber-grid min-h-screen relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Barra de Desplazamiento Neón Permanente en el Borde Derecho -->
+    <div id="neon-scroll-rail" class="no-print" role="scrollbar" aria-label="Indicador de desplazamiento" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="neon-scroll-thumb"></div>
+    </div>
 
     <!-- Lienzo animado de circuitos electrónicos y nodos futuristas -->
     <canvas id="circuitCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-75"></canvas>
@@ -463,7 +517,7 @@
                                 </p>
                             </div>
                             <div class="font-mono text-xs text-slate-300 bg-white/5 px-3.5 py-2 rounded-xl border border-white/10 self-start">
-                                Agosto 2026 – Presente
+                                Marzo 2026 – Presente
                             </div>
                         </div>
 
@@ -1055,82 +1109,9 @@
                     </article>
                 `;
             }).join('');
-        }
 
-        /* ==========================================================================
-           3. PANEL VISOR INTERNO DE CERTIFICADOS (SIN ENLACES EXTERNOS)
-           ========================================================================== */
-        function openCertDetail(id) {
-            const cert = certificates.find(c => c.id === id);
-            if (!cert) return;
-            selectedCertId = id;
-
-            document.getElementById('modalCategory').textContent = cert.category;
-            document.getElementById('modalTitle').textContent = cert.title;
-            document.getElementById('modalIssuer').textContent = cert.issuer;
-            document.getElementById('modalDate').textContent = cert.date || 'Vigente';
-            document.getElementById('modalCredId').textContent = cert.credId || 'Acreditación Oficial';
-            document.getElementById('modalDesc').textContent = cert.description || '';
-
-            const previewArea = document.getElementById('modalPreviewArea');
-            const style = getAccentStyles(cert.accent);
-
-            if (cert.image) {
-                previewArea.innerHTML = `
-                    <img src="${cert.image}" alt="${cert.title}" class="max-h-[58vh] w-auto max-w-full rounded-lg shadow-2xl object-contain"
-                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-                    <div class="hidden w-full py-10 px-6 text-center space-y-3 bg-gradient-to-br ${style.grad} rounded-xl">
-                        <i class="fa-solid fa-award text-5xl ${style.icon}"></i>
-                        <h4 class="font-display text-lg font-bold text-white">${cert.title}</h4>
-                        <p class="text-xs font-mono text-slate-300">${cert.issuer}</p>
-                        <p class="text-[11px] font-mono text-cyan-300">ID: ${cert.credId}</p>
-                    </div>
-                `;
-            } else {
-                previewArea.innerHTML = `
-                    <div class="w-full py-12 px-6 text-center space-y-3 bg-gradient-to-br ${style.grad} rounded-xl">
-                        <i class="fa-solid fa-award text-5xl ${style.icon}"></i>
-                        <h4 class="font-display text-lg font-bold text-white">${cert.title}</h4>
-                        <p class="text-xs font-mono text-slate-300">${cert.issuer}</p>
-                    </div>
-                `;
-            }
-
-            const modal = document.getElementById('certDetailModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function navigateCertModal(step) {
-            if (!selectedCertId || certificates.length === 0) return;
-            const currentIndex = certificates.findIndex(c => c.id === selectedCertId);
-            if (currentIndex === -1) return;
-            const nextIndex = (currentIndex + step + certificates.length) % certificates.length;
-            openCertDetail(certificates[nextIndex].id);
-        }
-
-        function closeCertDetailModal() {
-            const modal = document.getElementById('certDetailModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            selectedCertId = null;
-        }
-
-        /* ==========================================================================
-           4. MENÚ MÓVIL Y UTILIDADES DE INTERFAZ
-           ========================================================================== */
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            const icon = document.getElementById('mobileMenuIcon');
-            const isHidden = menu.classList.contains('hidden');
-            if (isHidden) {
-                menu.classList.remove('hidden');
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-xmark');
-            } else {
-                menu.classList.add('hidden');
-                icon.classList.remove('fa-xmark');
-                icon.classList.add('fa-bars');
+            if (window._syncNeonScrollbar) {
+                requestAnimationFrame(window._syncNeonScrollbar);
             }
         }
 
@@ -1173,7 +1154,110 @@
         });
 
         // Inicializar al cargar
-        window.addEventListener('DOMContentLoaded', renderCertificates);
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCertificates();
+            if (window._syncNeonScrollbar) {
+                window._syncNeonScrollbar();
+            }
+        });
+
+        /* ==========================================================================
+           5. CONTROLADOR DE SCROLLBAR NEÓN PERMANENTE (MOUSE + TOUCH + SINCRONIZACIÓN)
+           ========================================================================== */
+        (function initPermanentNeonScrollbar() {
+            const rail = document.getElementById('neon-scroll-rail');
+            const thumb = document.getElementById('neon-scroll-thumb');
+            if (!rail || !thumb) return;
+
+            let isDragging = false;
+            let dragStartY = 0;
+            let dragStartScrollTop = 0;
+
+            function updateThumb() {
+                const docEl = document.documentElement;
+                const scrollTop = window.scrollY || docEl.scrollTop || 0;
+                const scrollHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight);
+                const clientHeight = window.innerHeight || docEl.clientHeight;
+                const railHeight = rail.clientHeight;
+
+                const maxScroll = Math.max(0, scrollHeight - clientHeight);
+                const ratio = clientHeight / Math.max(scrollHeight, 1);
+                const thumbHeight = Math.min(railHeight, Math.max(44, Math.round(railHeight * ratio)));
+                const maxThumbTravel = Math.max(0, railHeight - thumbHeight);
+                const scrollProgress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+                const thumbTop = scrollProgress * maxThumbTravel;
+
+                thumb.style.height = `${thumbHeight}px`;
+                thumb.style.transform = `translateY(${thumbTop}px)`;
+                rail.setAttribute('aria-valuenow', Math.round(scrollProgress * 100));
+            }
+
+            function scrollToRailPosition(clientY) {
+                const rect = rail.getBoundingClientRect();
+                const thumbHeight = thumb.offsetHeight;
+                const maxThumbTravel = Math.max(1, rect.height - thumbHeight);
+                const clickOffset = clientY - rect.top - thumbHeight / 2;
+                const progress = Math.min(1, Math.max(0, clickOffset / maxThumbTravel));
+
+                const docEl = document.documentElement;
+                const maxScroll = Math.max(0, Math.max(docEl.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+                window.scrollTo({
+                    top: progress * maxScroll,
+                    behavior: 'smooth'
+                });
+            }
+
+            // Clic directo en el riel
+            rail.addEventListener('pointerdown', (e) => {
+                if (e.target === thumb) {
+                    isDragging = true;
+                    dragStartY = e.clientY;
+                    dragStartScrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                    rail.classList.add('dragging');
+                    thumb.setPointerCapture(e.pointerId);
+                } else {
+                    scrollToRailPosition(e.clientY);
+                }
+            });
+
+            // Arrastre continuo (Mouse y Touch unificados con Pointer Events)
+            thumb.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const railHeight = rail.clientHeight;
+                const thumbHeight = thumb.offsetHeight;
+                const maxThumbTravel = Math.max(1, railHeight - thumbHeight);
+                const deltaY = e.clientY - dragStartY;
+
+                const docEl = document.documentElement;
+                const maxScroll = Math.max(0, Math.max(docEl.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+                const scrollDelta = (deltaY / maxThumbTravel) * maxScroll;
+
+                window.scrollTo(0, dragStartScrollTop + scrollDelta);
+            });
+
+            function stopDragging(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                rail.classList.remove('dragging');
+                if (e && e.pointerId !== undefined && thumb.hasPointerCapture(e.pointerId)) {
+                    thumb.releasePointerCapture(e.pointerId);
+                }
+            }
+
+            thumb.addEventListener('pointerup', stopDragging);
+            thumb.addEventListener('pointercancel', stopDragging);
+
+            window.addEventListener('scroll', updateThumb, { passive: true });
+            window.addEventListener('resize', updateThumb, { passive: true });
+
+            if (window.ResizeObserver) {
+                const ro = new ResizeObserver(updateThumb);
+                ro.observe(document.body);
+            }
+
+            window._syncNeonScrollbar = updateThumb;
+            updateThumb();
+        })();
     </script>
 </body>
 </html>
