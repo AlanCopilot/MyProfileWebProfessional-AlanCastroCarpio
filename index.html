@@ -211,8 +211,12 @@
                     <!-- Columna Izquierda: Avatar Adaptable AC + Identidad Profesional -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
-                            <!-- Avatar Circular con Aro Neón Giratorio y Núcleo Adaptable AC -->
-                            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+                            <!-- Avatar Circular con Aro Neón Giratorio (Enlace directo a AdminProfileConsole) -->
+                            <a href="https://alancopilot.github.io/AdminProfileConsole-AlanCastroCarpio/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 block"
+                               title="AdminProfileConsole">
                                 <div class="absolute inset-0 rounded-full neon-avatar-ring animate-spin-slow blur-[3px] opacity-90"></div>
                                 <div class="relative w-full h-full rounded-full p-[3px] neon-avatar-ring">
                                     <div class="avatar-core w-full h-full rounded-full flex flex-col items-center justify-center relative overflow-hidden border border-white/15">
@@ -221,10 +225,10 @@
                                         <span class="avatar-handle font-mono text-[9px] tracking-[0.18em] font-bold relative z-10 mt-0.5">SYS // SEC</span>
                                     </div>
                                 </div>
-                                <div class="avatar-badge absolute -bottom-1 -right-1 w-8 h-8 rounded-full border border-cyan-500/60 flex items-center justify-center shadow-lg shadow-cyan-500/25" title="Systems & Cloud Engineer">
+                                <div class="avatar-badge absolute -bottom-1 -right-1 w-8 h-8 rounded-full border border-cyan-500/60 flex items-center justify-center shadow-lg shadow-cyan-500/25">
                                     <i data-lucide="shield-check" class="w-4 h-4 accent-cyan text-cyan-400"></i>
                                 </div>
-                            </div>
+                            </a>
 
                             <div class="space-y-2.5">
                                 <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-[11px] sm:text-xs font-mono accent-cyan text-cyan-300">
@@ -251,13 +255,11 @@
 
                         <!-- Barra de Contacto Optimizada con WhatsApp Dinámico por Idioma, Gmail, LinkedIn y GitHub -->
                         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 font-mono text-xs">
-                            <!-- Ubicación: Ciudad de México -->
                             <span class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#006847]/35 via-white/10 to-[#CE1126]/35 border border-[#006847]/60 hover:border-[#CE1126]/70 hud-text-main text-white font-semibold shadow-[0_0_15px_rgba(0,104,71,0.22)] transition">
                                 <span class="text-sm leading-none" aria-hidden="true">🇲🇽</span>
                                 <span id="heroLocationText">Ciudad de México, México</span>
                             </span>
 
-                            <!-- Teléfono con enlace directo a WhatsApp y mensaje profesional bilingüe -->
                             <div class="inline-flex items-center rounded-xl bg-emerald-500/15 border border-emerald-400/45 hover:border-emerald-300 transition overflow-hidden shadow-[0_0_15px_rgba(16,185,129,0.18)]">
                                 <a id="heroWaLink"
                                    href="https://wa.me/525640028880?text=Hola%20Ing.%20Alan%20Castro%2C%20revis%C3%A9%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20contactarte%20respecto%20a%20una%20oportunidad%20%2F%20proyecto%20en%20infraestructura%2C%20cloud%20o%20ciberresiliencia."
@@ -272,7 +274,6 @@
                                 </button>
                             </div>
 
-                            <!-- Correo electrónico Gmail resaltado -->
                             <div class="inline-flex items-center rounded-xl bg-gradient-to-r from-red-500/20 via-rose-500/20 to-amber-500/20 border border-rose-400/50 hover:border-rose-300 transition overflow-hidden shadow-[0_0_16px_rgba(244,63,94,0.22)]">
                                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alancarpio496@gmail.com&su=Contacto%20Profesional%20-%20Portafolio%20Ing.%20Alan%20Castro&body=Hola%20Ing.%20Alan%20Castro%2C%0A%0ARevis%C3%A9%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar%20contigo."
                                    target="_blank"
@@ -286,7 +287,6 @@
                                 </button>
                             </div>
 
-                            <!-- LinkedIn -->
                             <a href="https://www.linkedin.com/in/alan-castro-carpio-15a11a27b"
                                target="_blank"
                                rel="noopener noreferrer"
@@ -296,7 +296,6 @@
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
 
-                            <!-- GitHub -->
                             <a href="https://github.com/AlanCopilot"
                                target="_blank"
                                rel="noopener noreferrer"
@@ -323,15 +322,15 @@
                             <!-- Contadores Dinámicos -->
                             <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
                                 <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-cyan text-cyan-400">3</div>
+                                    <div id="statCertsValue" class="font-display text-xl sm:text-2xl font-bold accent-cyan text-cyan-400">3</div>
                                     <div id="statCertsLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Certificados</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-purple text-purple-400">3</div>
+                                    <div id="statInstValue" class="font-display text-xl sm:text-2xl font-bold accent-purple text-purple-400">3</div>
                                     <div id="statInstLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Emisores</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-rose text-rose-400">2+</div>
+                                    <div id="statExpValue" class="font-display text-xl sm:text-2xl font-bold accent-rose text-rose-400">2+</div>
                                     <div id="statExpLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Años Exp.</div>
                                 </div>
                             </div>
@@ -343,46 +342,36 @@
                                     <span class="accent-emerald text-emerald-400 text-[10px] font-bold">AIR-GAP ACTIVE</span>
                                 </div>
 
-                                <!-- Nodos Clickeables -->
                                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-1 text-[10px] font-mono text-center">
-                                    <!-- Nodo 1: Production -->
                                     <button type="button" onclick="selectVaultNode('prod')" data-vault-node="prod" class="vault-node active-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-blue text-blue-400 uppercase tracking-wider">Data Center</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">Prod & Backup</div>
                                     </button>
 
-                                    <!-- Conector Air-Gap -->
                                     <button type="button" onclick="selectVaultNode('airgap')" data-vault-node="airgap" class="vault-node flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0 py-1 px-1.5 rounded-lg border border-transparent hover:border-cyan-400/40 shrink-0" title="Air-Gap Isolation">
                                         <span class="text-[9px] sm:text-[8px] accent-cyan text-cyan-400 font-bold">Air-Gap</span>
                                         <i class="fa-solid fa-lock text-[9px] accent-pink text-pink-400"></i>
                                     </button>
 
-                                    <!-- Nodo 2: Cyber Vault -->
                                     <button type="button" onclick="selectVaultNode('vault')" data-vault-node="vault" class="vault-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-purple-500/15 border border-purple-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-purple text-purple-300 uppercase tracking-wider">Cyber Vault</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">DD & Recovery</div>
                                     </button>
 
-                                    <!-- Conector Scan -->
                                     <div class="flex flex-row sm:flex-col items-center justify-center gap-1 py-0.5 sm:px-0.5 shrink-0">
                                         <span class="text-[9px] sm:text-[8px] accent-rose text-rose-400 font-bold">Scan</span>
                                         <span class="hidden sm:inline accent-rose text-rose-400 text-[9px]">→</span>
                                         <span class="sm:hidden accent-rose text-rose-400 text-[9px]">▼</span>
                                     </div>
 
-                                    <!-- Nodo 3: CyberSense -->
                                     <button type="button" onclick="selectVaultNode('cybersense')" data-vault-node="cybersense" class="vault-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-rose text-rose-300 uppercase tracking-wider">Analytics</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">CyberSense</div>
                                     </button>
                                 </div>
 
-                                <!-- Panel de Telemetría del Nodo Seleccionado -->
-                                <div id="vaultNodeDetail" class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-[11px] hud-text-sub text-slate-200 leading-relaxed">
-                                    <!-- Renderizado dinámico por idioma -->
-                                </div>
+                                <div id="vaultNodeDetail" class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-[11px] hud-text-sub text-slate-200 leading-relaxed"></div>
 
-                                <!-- Sub-nodos Dell -->
                                 <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-white/10 hud-divider text-[9px] font-mono text-center">
                                     <span class="px-2 py-1 rounded bg-blue-500/15 border border-blue-400/30 accent-blue text-blue-300 font-semibold">DR Site</span>
                                     <span class="px-2 py-1 rounded bg-cyan-500/15 border border-cyan-400/30 accent-cyan text-cyan-300 font-semibold">Clean Point</span>
@@ -847,7 +836,8 @@
         </div>
     </div>
 
-    <!-- Lógica modular del portafolio -->
+    <!-- Base de datos opcional de cambios administrativos + Lógica original intacta -->
+    <script src="portfolio-data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
