@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alan Castro Carpio — Ciberresiliencia, Cloud & CertVault</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron (Futurista), Inter (Legibilidad) y JetBrains Mono (Técnico) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Inicialización temprana de tema e idioma para evitar parpadeos -->
     <script>
         (function() {
             const savedPref = localStorage.getItem('acc_portfolio_theme_pref') || 'dark';
@@ -29,7 +24,6 @@
         })();
     </script>
 
-    <!-- Configuración personalizada de Tailwind -->
     <script>
         tailwind.config = {
             theme: {
@@ -59,20 +53,17 @@
         }
     </script>
 
-    <!-- Hoja de estilos modular -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="cyber-grid min-h-screen relative selection:bg-pink-500 selection:text-white">
 
-    <!-- Barra de Desplazamiento Neón Permanente en el Borde Derecho -->
+    <!-- Barra de Desplazamiento Neón Permanente -->
     <div id="neon-scroll-rail" class="no-print" role="scrollbar" aria-label="Indicador de desplazamiento" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div id="neon-scroll-thumb"></div>
     </div>
 
-    <!-- Lienzo animado de circuitos electrónicos y nodos futuristas -->
     <canvas id="circuitCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"></canvas>
 
-    <!-- Notificación Toast flotante -->
     <div id="toast" class="fixed bottom-5 right-6 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
         <div class="glass-panel px-4 py-3 rounded-xl border border-cyan-400/50 flex items-center gap-3 shadow-2xl max-w-sm ml-auto">
             <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
@@ -80,11 +71,9 @@
         </div>
     </div>
 
-    <!-- BARRA DE CONTROL SUPERIOR CENTRADA Y RESPONSIVE EN TODOS LOS DISPOSITIVOS -->
+    <!-- BARRA DE CONTROL SUPERIOR CENTRADA Y RESPONSIVE -->
     <header class="site-header sticky top-0 z-40 backdrop-blur-xl border-b border-white/10 no-print">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex flex-col items-center gap-2.5">
-
-            <!-- Fila 1: Identidad HUD + Navegación rápida centrada -->
             <div class="w-full flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                 <a href="#inicio" class="flex items-center gap-2 group shrink-0">
                     <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-400 via-purple-500 to-rose-500 p-[1.5px] shadow-lg shadow-purple-500/20 shrink-0">
@@ -107,10 +96,7 @@
                 </nav>
             </div>
 
-            <!-- Fila 2: Grupo de Botones Centrado en Todo Momento (Idioma Desplegable + Tema + Link Hub + Exportar PDF) -->
             <div class="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 pt-2 border-t border-white/10 hud-divider">
-
-                <!-- 1. Botón Desplegable de Idioma (Español por defecto / English) -->
                 <div id="langDropdownWrapper" class="relative">
                     <button type="button"
                             id="langDropdownBtn"
@@ -123,71 +109,47 @@
                         <i id="langChevron" data-lucide="chevron-down" class="w-3 h-3 text-slate-400 transition-transform duration-200 shrink-0"></i>
                     </button>
 
-                    <!-- Lista Flotante de Idiomas Disponibles -->
                     <div id="langDropdownMenu"
                          role="listbox"
                          aria-label="Idiomas disponibles"
                          class="lang-dropdown-menu hidden absolute left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 mt-2 w-48 rounded-2xl p-1.5 z-50 space-y-1">
-                        <button type="button"
-                                role="option"
-                                data-lang-option="es"
-                                onclick="selectLanguage('es')"
+                        <button type="button" role="option" data-lang-option="es" onclick="selectLanguage('es')"
                                 class="lang-option w-full px-3 py-2 rounded-xl font-mono text-[11px] flex items-center justify-between gap-2 transition text-left">
-                            <span class="flex items-center gap-2">
-                                <span class="text-sm leading-none">🇲🇽</span>
-                                <span>Español (ES)</span>
-                            </span>
+                            <span class="flex items-center gap-2"><span class="text-sm leading-none">🇲🇽</span><span>Español (ES)</span></span>
                             <i data-lucide="check" class="lang-check w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
                         </button>
-
-                        <button type="button"
-                                role="option"
-                                data-lang-option="en"
-                                onclick="selectLanguage('en')"
+                        <button type="button" role="option" data-lang-option="en" onclick="selectLanguage('en')"
                                 class="lang-option w-full px-3 py-2 rounded-xl font-mono text-[11px] flex items-center justify-between gap-2 transition text-left">
-                            <span class="flex items-center gap-2">
-                                <span class="text-sm leading-none">🇺🇸</span>
-                                <span>English (EN)</span>
-                            </span>
+                            <span class="flex items-center gap-2"><span class="text-sm leading-none">🇺🇸</span><span>English (EN)</span></span>
                             <i data-lucide="check" class="lang-check w-3.5 h-3.5 text-cyan-400 hidden shrink-0"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. Selector HUD de Tema: Oscuro, Claro, Predeterminado del Sistema -->
                 <div role="group" aria-label="Selector de tema visual" class="hud-btn inline-flex items-center p-0.5 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[10px] sm:text-[11px]">
-                    <button type="button" onclick="setThemePreference('dark')" data-theme-btn="dark"
-                        class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
-                        title="Modo Oscuro">
+                    <button type="button" onclick="setThemePreference('dark')" data-theme-btn="dark" class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
                         <i data-lucide="moon" class="w-3 h-3 text-cyan-400 shrink-0"></i>
                         <span id="themeLabelDark">Oscuro</span>
                     </button>
-                    <button type="button" onclick="setThemePreference('light')" data-theme-btn="light"
-                        class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
-                        title="Modo Claro">
+                    <button type="button" onclick="setThemePreference('light')" data-theme-btn="light" class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
                         <i data-lucide="sun" class="w-3 h-3 text-rose-500 shrink-0"></i>
                         <span id="themeLabelLight">Claro</span>
                     </button>
-                    <button type="button" onclick="setThemePreference('system')" data-theme-btn="system"
-                        class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition"
-                        title="Predeterminado del sistema">
+                    <button type="button" onclick="setThemePreference('system')" data-theme-btn="system" class="theme-btn px-2 sm:px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
                         <i data-lucide="monitor" class="w-3 h-3 text-purple-500 shrink-0"></i>
                         <span id="themeLabelSystem">Sistema</span>
                     </button>
                 </div>
 
-                <!-- 3. Enlace directo a Neural Link Hub -->
                 <a href="https://alancopilot.github.io/LinkHub-AlanCastroCarpio/"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="hud-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-blue-500/20 border border-white/10 hover:border-blue-400/50 text-slate-200 hover:text-white font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 transition"
-                   title="Abrir Neural Link Hub">
+                   class="hud-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-blue-500/20 border border-white/10 hover:border-blue-400/50 text-slate-200 hover:text-white font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 transition">
                     <i data-lucide="network" class="w-3.5 h-3.5 accent-blue text-blue-400 shrink-0"></i>
                     <span>Link Hub</span>
                 </a>
 
-                <!-- 4. Botón Exportar PDF -->
-                <button type="button" onclick="window.print()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-mono neon-btn text-white font-medium flex items-center gap-1.5 whitespace-nowrap" title="Imprimir o guardar como PDF">
+                <button type="button" onclick="window.print()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-mono neon-btn text-white font-medium flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-file-pdf accent-pink text-pink-400"></i>
                     <span id="exportPdfLabel">Exportar PDF</span>
                 </button>
@@ -201,19 +163,21 @@
         <!-- 1. HERO & TELEMETRÍA PERSONAL -->
         <section id="inicio" class="pt-1 sm:pt-4">
             <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden border border-white/10">
-                <!-- Decoración esquinas electrónicas -->
                 <div class="absolute top-0 left-0 w-14 sm:w-20 h-14 sm:h-20 border-t-2 border-l-2 border-cyan-400/75 rounded-tl-3xl pointer-events-none"></div>
                 <div class="absolute bottom-0 right-0 w-14 sm:w-20 h-14 sm:h-20 border-b-2 border-r-2 border-rose-500/75 rounded-br-3xl pointer-events-none"></div>
                 <div class="absolute -top-24 -right-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
-                    <!-- Columna Izquierda: Avatar Adaptable AC + Identidad Profesional -->
                     <div class="lg:col-span-7 space-y-5">
                         <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5">
-                            <!-- Avatar Circular con Aro Neón Giratorio y Núcleo Adaptable AC -->
-                            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
-                                <div class="absolute inset-0 rounded-full neon-avatar-ring animate-spin-slow blur-[3px] opacity-90"></div>
+                            <!-- Avatar Circular con Aro Neón Giratorio -> Enlace a AdminProfileConsole-AlanCastroCarpio -->
+                            <a href="https://alancopilot.github.io/AdminProfileConsole-AlanCastroCarpio/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 block group cursor-pointer"
+                               title="ACC // Admin Profile Console">
+                                <div class="absolute inset-0 rounded-full neon-avatar-ring animate-spin-slow blur-[3px] opacity-90 group-hover:opacity-100 transition"></div>
                                 <div class="relative w-full h-full rounded-full p-[3px] neon-avatar-ring">
                                     <div class="avatar-core w-full h-full rounded-full flex flex-col items-center justify-center relative overflow-hidden border border-white/15">
                                         <div class="avatar-core-overlay absolute inset-0"></div>
@@ -221,10 +185,10 @@
                                         <span class="avatar-handle font-mono text-[9px] tracking-[0.18em] font-bold relative z-10 mt-0.5">SYS // SEC</span>
                                     </div>
                                 </div>
-                                <div class="avatar-badge absolute -bottom-1 -right-1 w-8 h-8 rounded-full border border-cyan-500/60 flex items-center justify-center shadow-lg shadow-cyan-500/25" title="Systems & Cloud Engineer">
+                                <div class="avatar-badge absolute -bottom-1 -right-1 w-8 h-8 rounded-full border border-cyan-500/60 flex items-center justify-center shadow-lg shadow-cyan-500/25">
                                     <i data-lucide="shield-check" class="w-4 h-4 accent-cyan text-cyan-400"></i>
                                 </div>
-                            </div>
+                            </a>
 
                             <div class="space-y-2.5">
                                 <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-[11px] sm:text-xs font-mono accent-cyan text-cyan-300">
@@ -233,73 +197,53 @@
                                 </div>
 
                                 <p id="heroRoleKicker" class="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] accent-pink text-pink-400">
-                                    Cyber Resilience & Cloud Infrastructure Engineer
+                                    Ingeniero en Ciberresiliencia & Infraestructura Cloud
                                 </p>
                                 <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-                                    <span class="name-gradient-flow">ALAN CASTRO CARPIO</span>
+                                    <span id="heroFullName" class="name-gradient-flow">ALAN CASTRO CARPIO</span>
                                 </h1>
                             </div>
                         </div>
 
-                        <p id="heroSubtitle" class="text-base sm:text-xl hud-text-sub text-slate-300 font-light">
-                            Ingeniero en Sistemas Computacionales | Especialista en <span class="accent-cyan text-cyan-300 font-semibold">Ciberresiliencia</span>, <span class="accent-purple text-purple-300 font-semibold">Cyber Vault</span> & <span class="accent-blue text-blue-300 font-semibold">Cloud (AWS)</span>
-                        </p>
+                        <p id="heroSubtitle" class="text-base sm:text-xl hud-text-sub text-slate-300 font-light"></p>
+                        <p id="heroBio" class="hud-text-sub text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-2xl"></p>
 
-                        <p id="heroBio" class="hud-text-sub text-slate-300/90 text-sm sm:text-base leading-relaxed max-w-2xl">
-                            Especialista en operación, despliegue y actualización de infraestructura de <strong class="hud-text-main text-white">Bóveda Cibernética</strong> (Dell PowerProtect Cyber Recovery, Data Domain, CyberSense) en entornos de misión crítica para <strong class="accent-rose text-rose-400">Banorte</strong>, administración de servidores Linux productivos y arquitectura Cloud en <strong class="accent-blue text-blue-400">AWS</strong>.
-                        </p>
-
-                        <!-- Barra de Contacto Optimizada con WhatsApp Dinámico por Idioma, Gmail, LinkedIn y GitHub -->
                         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 font-mono text-xs">
-                            <!-- Ubicación: Ciudad de México -->
                             <span class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#006847]/35 via-white/10 to-[#CE1126]/35 border border-[#006847]/60 hover:border-[#CE1126]/70 hud-text-main text-white font-semibold shadow-[0_0_15px_rgba(0,104,71,0.22)] transition">
                                 <span class="text-sm leading-none" aria-hidden="true">🇲🇽</span>
                                 <span id="heroLocationText">Ciudad de México, México</span>
                             </span>
 
-                            <!-- Teléfono con enlace directo a WhatsApp y mensaje profesional bilingüe -->
                             <div class="inline-flex items-center rounded-xl bg-emerald-500/15 border border-emerald-400/45 hover:border-emerald-300 transition overflow-hidden shadow-[0_0_15px_rgba(16,185,129,0.18)]">
-                                <a id="heroWaLink"
-                                   href="https://wa.me/525640028880?text=Hola%20Ing.%20Alan%20Castro%2C%20revis%C3%A9%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20contactarte%20respecto%20a%20una%20oportunidad%20%2F%20proyecto%20en%20infraestructura%2C%20cloud%20o%20ciberresiliencia."
-                                   target="_blank"
-                                   rel="noopener noreferrer"
+                                <a id="heroWaLink" href="https://wa.me/525640028880" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-2 px-3.5 py-2.5 accent-emerald text-emerald-200 hover:opacity-90 transition">
                                     <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i>
-                                    <span class="font-semibold">56 4002 8880</span>
+                                    <span id="heroPhoneText" class="font-semibold">56 4002 8880</span>
                                 </a>
-                                <button onclick="copyText('5640028880', 'toastPhoneCopied')" class="px-2.5 py-2.5 border-l border-emerald-400/35 hud-text-sub text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition" title="Copiar número">
+                                <button id="copyPhoneBtn" onclick="copyText('5640028880', 'toastPhoneCopied')" class="px-2.5 py-2.5 border-l border-emerald-400/35 hud-text-sub text-slate-300 hover:text-cyan-400 hover:bg-white/5 transition" title="Copiar número">
                                     <i class="fa-regular fa-copy"></i>
                                 </button>
                             </div>
 
-                            <!-- Correo electrónico Gmail resaltado -->
                             <div class="inline-flex items-center rounded-xl bg-gradient-to-r from-red-500/20 via-rose-500/20 to-amber-500/20 border border-rose-400/50 hover:border-rose-300 transition overflow-hidden shadow-[0_0_16px_rgba(244,63,94,0.22)]">
-                                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alancarpio496@gmail.com&su=Contacto%20Profesional%20-%20Portafolio%20Ing.%20Alan%20Castro&body=Hola%20Ing.%20Alan%20Castro%2C%0A%0ARevis%C3%A9%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar%20contigo."
-                                   target="_blank"
-                                   rel="noopener noreferrer"
+                                <a id="heroEmailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=alancarpio496@gmail.com" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-2 px-3.5 py-2.5 accent-rose text-rose-100 hover:opacity-90 transition">
                                     <i class="fa-solid fa-envelope text-rose-500 text-sm"></i>
-                                    <span class="font-semibold">alancarpio496@gmail.com</span>
+                                    <span id="heroEmailText" class="font-semibold">alancarpio496@gmail.com</span>
                                 </a>
-                                <button onclick="copyText('alancarpio496@gmail.com', 'toastEmailCopied')" class="px-2.5 py-2.5 border-l border-rose-400/35 accent-rose text-rose-200 hover:text-cyan-400 hover:bg-white/5 transition" title="Copiar correo">
+                                <button id="copyEmailBtn" onclick="copyText('alancarpio496@gmail.com', 'toastEmailCopied')" class="px-2.5 py-2.5 border-l border-rose-400/35 accent-rose text-rose-200 hover:text-cyan-400 hover:bg-white/5 transition" title="Copiar correo">
                                     <i class="fa-regular fa-copy"></i>
                                 </button>
                             </div>
 
-                            <!-- LinkedIn -->
-                            <a href="https://www.linkedin.com/in/alan-castro-carpio-15a11a27b"
-                               target="_blank"
-                               rel="noopener noreferrer"
+                            <a id="heroLinkedinLink" href="https://www.linkedin.com/in/alan-castro-carpio-15a11a27b" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 hover:border-sky-300 accent-blue text-sky-200 transition">
                                 <i class="fa-brands fa-linkedin text-sky-500 text-sm"></i>
                                 <span class="font-semibold">LinkedIn</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
 
-                            <!-- GitHub -->
-                            <a href="https://github.com/AlanCopilot"
-                               target="_blank"
-                               rel="noopener noreferrer"
+                            <a id="heroGithubLink" href="https://github.com/AlanCopilot" target="_blank" rel="noopener noreferrer"
                                class="hud-btn inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hud-text-main text-slate-200 transition">
                                 <i class="fa-brands fa-github text-sm"></i>
                                 <span class="font-semibold">GitHub</span>
@@ -308,7 +252,6 @@
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Panel de Telemetría y Arquitectura Cyber Vault Interactiva -->
                     <div class="lg:col-span-5">
                         <div class="sub-panel rounded-2xl border border-purple-500/35 p-5 sm:p-6 space-y-5 shadow-inner relative">
                             <div class="flex items-center justify-between border-b border-white/10 hud-divider pb-3">
@@ -320,69 +263,53 @@
                                 <span class="font-mono text-[11px] hud-text-muted text-slate-400">TELEMETRY // CREDENTIALS</span>
                             </div>
 
-                            <!-- Contadores Dinámicos -->
                             <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
                                 <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-cyan text-cyan-400">3</div>
+                                    <div id="statCertsValue" class="font-display text-xl sm:text-2xl font-bold accent-cyan text-cyan-400">3</div>
                                     <div id="statCertsLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Certificados</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-purple text-purple-400">3</div>
+                                    <div id="statInstValue" class="font-display text-xl sm:text-2xl font-bold accent-purple text-purple-400">3</div>
                                     <div id="statInstLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Emisores</div>
                                 </div>
                                 <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-400/35">
-                                    <div class="font-display text-xl sm:text-2xl font-bold accent-rose text-rose-400">2+</div>
+                                    <div id="statExpValue" class="font-display text-xl sm:text-2xl font-bold accent-rose text-rose-400">2+</div>
                                     <div id="statExpLabel" class="text-[10px] font-mono hud-text-muted text-slate-400 uppercase mt-1">Años Exp.</div>
                                 </div>
                             </div>
 
-                            <!-- Diagrama Cyber Vault Interactivo estilo Dell PowerProtect Cyber Resilience -->
                             <div class="hud-card-soft p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono">
                                     <span class="accent-pink text-pink-400 font-semibold"><i class="fa-solid fa-shield-halved mr-1.5"></i>CYBER VAULT TOPOLOGY</span>
                                     <span class="accent-emerald text-emerald-400 text-[10px] font-bold">AIR-GAP ACTIVE</span>
                                 </div>
 
-                                <!-- Nodos Clickeables -->
                                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-1 text-[10px] font-mono text-center">
-                                    <!-- Nodo 1: Production -->
                                     <button type="button" onclick="selectVaultNode('prod')" data-vault-node="prod" class="vault-node active-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-blue-500/15 border border-blue-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-blue text-blue-400 uppercase tracking-wider">Data Center</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">Prod & Backup</div>
                                     </button>
-
-                                    <!-- Conector Air-Gap -->
-                                    <button type="button" onclick="selectVaultNode('airgap')" data-vault-node="airgap" class="vault-node flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0 py-1 px-1.5 rounded-lg border border-transparent hover:border-cyan-400/40 shrink-0" title="Air-Gap Isolation">
+                                    <button type="button" onclick="selectVaultNode('airgap')" data-vault-node="airgap" class="vault-node flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0 py-1 px-1.5 rounded-lg border border-transparent hover:border-cyan-400/40 shrink-0">
                                         <span class="text-[9px] sm:text-[8px] accent-cyan text-cyan-400 font-bold">Air-Gap</span>
                                         <i class="fa-solid fa-lock text-[9px] accent-pink text-pink-400"></i>
                                     </button>
-
-                                    <!-- Nodo 2: Cyber Vault -->
                                     <button type="button" onclick="selectVaultNode('vault')" data-vault-node="vault" class="vault-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-purple-500/15 border border-purple-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-purple text-purple-300 uppercase tracking-wider">Cyber Vault</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">DD & Recovery</div>
                                     </button>
-
-                                    <!-- Conector Scan -->
                                     <div class="flex flex-row sm:flex-col items-center justify-center gap-1 py-0.5 sm:px-0.5 shrink-0">
                                         <span class="text-[9px] sm:text-[8px] accent-rose text-rose-400 font-bold">Scan</span>
                                         <span class="hidden sm:inline accent-rose text-rose-400 text-[9px]">→</span>
                                         <span class="sm:hidden accent-rose text-rose-400 text-[9px]">▼</span>
                                     </div>
-
-                                    <!-- Nodo 3: CyberSense -->
                                     <button type="button" onclick="selectVaultNode('cybersense')" data-vault-node="cybersense" class="vault-node flex-1 px-2 py-2 sm:py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/45 text-left sm:text-center space-y-0.5 min-w-0">
                                         <div class="text-[8px] accent-rose text-rose-300 uppercase tracking-wider">Analytics</div>
                                         <div class="text-[10px] sm:text-[9px] hud-text-main text-white font-semibold">CyberSense</div>
                                     </button>
                                 </div>
 
-                                <!-- Panel de Telemetría del Nodo Seleccionado -->
-                                <div id="vaultNodeDetail" class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-[11px] hud-text-sub text-slate-200 leading-relaxed">
-                                    <!-- Renderizado dinámico por idioma -->
-                                </div>
+                                <div id="vaultNodeDetail" class="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-400/30 text-[11px] hud-text-sub text-slate-200 leading-relaxed"></div>
 
-                                <!-- Sub-nodos Dell -->
                                 <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-white/10 hud-divider text-[9px] font-mono text-center">
                                     <span class="px-2 py-1 rounded bg-blue-500/15 border border-blue-400/30 accent-blue text-blue-300 font-semibold">DR Site</span>
                                     <span class="px-2 py-1 rounded bg-cyan-500/15 border border-cyan-400/30 accent-cyan text-cyan-300 font-semibold">Clean Point</span>
@@ -424,26 +351,16 @@
                             <i class="fa-solid fa-university"></i>
                             <span id="eduGradBadge">2026 • Egresado</span>
                         </div>
-                        <h3 id="eduDegreeTitle" class="text-xl sm:text-2xl font-bold hud-text-main text-white">
-                            Licenciatura en Ingeniería en Sistemas Computacionales
-                        </h3>
-                        <p class="accent-cyan text-cyan-300 font-semibold text-sm sm:text-base">
-                            Tecnológico de Estudios Superiores de Huixquilucan (TESH)
-                        </p>
-                        <p id="eduDesc" class="hud-text-sub text-slate-300 text-sm max-w-3xl leading-relaxed pt-1">
-                            Formación integral en arquitectura de computadoras, redes de datos, sistemas operativos Linux/Windows, ingeniería de software, bases de datos relacionales y seguridad informática. <span class="accent-pink text-pink-300 font-mono text-xs font-semibold">(Cédula Profesional en proceso)</span>.
-                        </p>
+                        <h3 id="eduDegreeTitle" class="text-xl sm:text-2xl font-bold hud-text-main text-white"></h3>
+                        <p id="eduInstitutionText" class="accent-cyan text-cyan-300 font-semibold text-sm sm:text-base"></p>
+                        <p id="eduDesc" class="hud-text-sub text-slate-300 text-sm max-w-3xl leading-relaxed pt-1"></p>
                     </div>
-                    <div class="flex flex-wrap md:flex-col gap-2 shrink-0 font-mono text-xs">
-                        <span id="eduTag1" class="hud-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hud-text-sub text-slate-300">Sistemas Distribuidos</span>
-                        <span id="eduTag2" class="hud-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hud-text-sub text-slate-300">Redes & Seguridad</span>
-                        <span id="eduTag3" class="hud-btn px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hud-text-sub text-slate-300">Ingeniería de Software</span>
-                    </div>
+                    <div id="eduTagsContainer" class="flex flex-wrap md:flex-col gap-2 shrink-0 font-mono text-xs"></div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. TRAYECTORIA LABORAL Y PROYECTOS CRÍTICOS -->
+        <!-- 3. TRAYECTORIA LABORAL -->
         <section id="experiencia" class="space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
@@ -454,141 +371,12 @@
             </div>
 
             <div class="relative pl-6 sm:pl-10 space-y-10">
-                <!-- Línea vertical neón -->
                 <div class="absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 timeline-line rounded-full"></div>
-
-                <!-- PUESTO 1: GNR APOYO ESTRATÉGICO -->
-                <div class="relative">
-                    <div class="absolute -left-[22px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-cyan-400/25 shadow-[0_0_15px_#00f5d4]"></div>
-
-                    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-cyan-400/35 space-y-5">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/10 hud-divider pb-4">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                    <span id="job1BadgeNow" class="px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/45 accent-cyan text-cyan-300 font-mono text-xs font-bold">ACTUALIDAD</span>
-                                    <span id="job1BadgeSector" class="px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-400/45 accent-rose text-rose-300 font-mono text-xs font-semibold">Sector Financiero & Banca (Banorte)</span>
-                                </div>
-                                <h3 id="job1Title" class="text-xl sm:text-2xl font-bold hud-text-main text-white">Ingeniero de Operaciones / Especialista en Ciberresiliencia y Respaldos</h3>
-                                <p class="accent-purple text-purple-300 font-semibold text-sm sm:text-base mt-0.5">
-                                    <i class="fa-solid fa-building-shield mr-1.5 accent-cyan text-cyan-400"></i>GNR Apoyo Estratégico S.A. de C.V.
-                                </p>
-                            </div>
-                            <div id="job1Dates" class="hud-btn font-mono text-xs hud-text-sub text-slate-300 bg-white/5 px-3.5 py-2 rounded-xl border border-white/10 self-start font-semibold">
-                                Marzo 2026 – Presente
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="p-4 rounded-xl bg-gradient-to-br from-rose-500/12 to-purple-500/8 border border-rose-500/30 space-y-1.5">
-                                <h4 id="job1Card1Title" class="font-mono text-xs font-bold accent-rose text-rose-400 uppercase flex items-center gap-2">
-                                    <i class="fa-solid fa-vault"></i> Cyber Vault Banorte
-                                </h4>
-                                <p id="job1Card1Desc" class="hud-text-sub text-slate-300 text-sm leading-relaxed">
-                                    Operación, administración y monitoreo continuo de la Bóveda Cibernética (Cyber Vault) protegiendo activos críticos e infraestructura financiera de <strong>Banorte</strong>.
-                                </p>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-gradient-to-br from-cyan-500/12 to-blue-500/8 border border-cyan-500/30 space-y-1.5">
-                                <h4 id="job1Card2Title" class="font-mono text-xs font-bold accent-cyan text-cyan-300 uppercase flex items-center gap-2">
-                                    <i class="fa-solid fa-arrows-rotate"></i> Actualizaciones & Upgrades
-                                </h4>
-                                <p id="job1Card2Desc" class="hud-text-sub text-slate-300 text-sm leading-relaxed">
-                                    Ejecución de actualizaciones tecnológicas, parches y mantenimiento evolutivo en <strong>Dell PowerProtect Cyber Recovery</strong>, <strong>Data Domain</strong> y analítica forense <strong>CyberSense</strong>.
-                                </p>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-gradient-to-br from-purple-500/12 to-pink-500/8 border border-purple-500/30 space-y-1.5">
-                                <h4 id="job1Card3Title" class="font-mono text-xs font-bold accent-purple text-purple-300 uppercase flex items-center gap-2">
-                                    <i class="fa-solid fa-server"></i> Hardware Data Center & Rack
-                                </h4>
-                                <p id="job1Card3Desc" class="hud-text-sub text-slate-300 text-sm leading-relaxed">
-                                    Instalación física, reemplazo, montaje en rack y puesta en marcha de sistemas de almacenamiento <strong>Data Domain</strong>, aislamiento Air-Gap y respaldos con <strong>Dell NetWorker</strong>.
-                                </p>
-                            </div>
-
-                            <div class="p-4 rounded-xl bg-gradient-to-br from-blue-500/12 to-cyan-500/8 border border-blue-500/30 space-y-1.5">
-                                <h4 id="job1Card4Title" class="font-mono text-xs font-bold accent-blue text-blue-300 uppercase flex items-center gap-2">
-                                    <i class="fa-brands fa-aws"></i> Certificación Cloud AWS
-                                </h4>
-                                <p id="job1Card4Desc" class="hud-text-sub text-slate-300 text-sm leading-relaxed">
-                                    Acreditación oficial en servicios y arquitectura nube de Amazon Web Services, fortaleciendo estrategias híbridas de recuperación ante desastres y seguridad.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2 pt-1 font-mono text-[11px]">
-                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 accent-cyan text-cyan-300 border border-cyan-500/35 font-semibold">Cyber Recovery</span>
-                            <span class="px-2.5 py-1 rounded-md bg-blue-500/15 accent-blue text-blue-300 border border-blue-500/35 font-semibold">Data Domain</span>
-                            <span class="px-2.5 py-1 rounded-md bg-pink-500/15 accent-pink text-pink-300 border border-pink-500/35 font-semibold">CyberSense</span>
-                            <span class="px-2.5 py-1 rounded-md bg-purple-500/15 accent-purple text-purple-300 border border-purple-500/35 font-semibold">Dell NetWorker</span>
-                            <span class="px-2.5 py-1 rounded-md bg-rose-500/15 accent-rose text-rose-300 border border-rose-500/35 font-semibold">Air-Gap Security</span>
-                            <span class="hud-btn px-2.5 py-1 rounded-md bg-white/5 hud-text-sub text-slate-300 border border-white/15">Linux / Virtualización</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PUESTO 2: HÁBIL RH S.A. DE C.V. -->
-                <div class="relative">
-                    <div class="absolute -left-[22px] sm:-left-[33px] top-6 w-4 h-4 rounded-full bg-pink-500 ring-4 ring-pink-500/25 shadow-[0_0_15px_#f15bb5]"></div>
-
-                    <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-purple-500/30 space-y-5">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-white/10 hud-divider pb-4">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                    <span id="job2BadgeDur" class="px-2.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-400/45 accent-purple text-purple-300 font-mono text-xs font-bold">1 AÑO 6 MESES</span>
-                                    <span id="job2BadgeArea" class="px-2.5 py-0.5 rounded-md bg-blue-500/20 border border-blue-400/45 accent-blue text-blue-300 font-mono text-xs font-semibold">Infraestructura • Redes • QA • Soporte</span>
-                                </div>
-                                <h3 id="job2Title" class="text-xl sm:text-2xl font-bold hud-text-main text-white">Ingeniero de Infraestructura, Redes, QA y Soporte Técnico</h3>
-                                <p class="accent-pink text-pink-300 font-semibold text-sm sm:text-base mt-0.5">
-                                    <i class="fa-solid fa-network-wired mr-1.5 accent-purple text-purple-400"></i>HÁBIL RH S.A. de C.V.
-                                </p>
-                            </div>
-                            <div id="job2Dates" class="hud-btn font-mono text-xs hud-text-sub text-slate-300 bg-white/5 px-3.5 py-2 rounded-xl border border-white/10 self-start font-semibold">
-                                Septiembre 2024 – Marzo 2026
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm hud-text-sub text-slate-300">
-                            <div class="hud-card-soft space-y-2 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                                <h4 id="job2Card1Title" class="font-mono text-xs font-bold accent-cyan text-cyan-400 uppercase">Cloud AWS & Servidores Linux</h4>
-                                <ul id="job2Card1List" class="space-y-1.5 list-disc list-inside">
-                                    <li>Administración de servidores Linux en producción (Ubuntu, RHEL/CentOS, Linux Mint) y virtualización VMware.</li>
-                                    <li>Despliegue y gestión de recursos AWS: <strong>EC2, S3, IAM y Route 53</strong>.</li>
-                                    <li>Orquestación de contenedores con <strong>Docker y Docker Compose</strong> y automatización con scripting Bash / Ansible.</li>
-                                </ul>
-                            </div>
-
-                            <div class="hud-card-soft space-y-2 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                                <h4 id="job2Card2Title" class="font-mono text-xs font-bold accent-pink text-pink-400 uppercase">Redes, Seguridad & Monitoreo</h4>
-                                <ul id="job2Card2List" class="space-y-1.5 list-disc list-inside">
-                                    <li>Configuración de VPN empresarial (<strong>FortiClient, Cisco AnyConnect</strong>) y reglas de firewall.</li>
-                                    <li>Implementación de switches, Access Points y cableado estructurado Ethernet.</li>
-                                    <li>Monitoreo continuo de métricas y logs con <strong>Grafana y Zabbix</strong>.</li>
-                                </ul>
-                            </div>
-
-                            <div class="hud-card-soft space-y-2 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                                <h4 id="job2Card3Title" class="font-mono text-xs font-bold accent-purple text-purple-400 uppercase">QA / Aseguramiento de Calidad</h4>
-                                <ul id="job2Card3List" class="space-y-1.5 list-disc list-inside">
-                                    <li>Pruebas funcionales, de carga y rendimiento mediante <strong>Apache JMeter</strong>.</li>
-                                    <li>Validación de APIs con <strong>Postman</strong>, documentación técnica y seguimiento de hallazgos.</li>
-                                </ul>
-                            </div>
-
-                            <div class="hud-card-soft space-y-2 p-4 rounded-xl bg-white/[0.02] border border-white/10">
-                                <h4 id="job2Card4Title" class="font-mono text-xs font-bold accent-rose text-rose-400 uppercase">Soporte Técnico Especializado</h4>
-                                <ul id="job2Card4List" class="space-y-1.5 list-disc list-inside">
-                                    <li>Resolución de 10 a 20 tickets semanales en ambientes Windows y Linux.</li>
-                                    <li>Mantenimiento preventivo/correctivo y gestión de Google Workspace.</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div id="experienceTimelineContainer" class="space-y-10"></div>
             </div>
         </section>
 
-        <!-- 4. CERTVAULT: GALERÍA UNIFORME DE CERTIFICACIONES CON VISOR INTERNO -->
+        <!-- 4. CERTVAULT -->
         <section id="certificaciones" class="space-y-6">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div>
@@ -605,21 +393,12 @@
                 </div>
             </div>
 
-            <!-- Barra de Filtros y Buscador -->
             <div class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 no-print">
                 <div class="flex flex-wrap gap-2" id="filterButtons">
-                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg font-mono text-xs bg-cyan-500/20 accent-cyan text-cyan-300 border border-cyan-400/50 font-bold transition">
-                        Todas (3)
-                    </button>
-                    <button onclick="setFilter('Cloud')" data-filter="Cloud" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-blue-400/40 transition">
-                        Cloud & AWS
-                    </button>
-                    <button onclick="setFilter('Desarrollo')" data-filter="Desarrollo" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-pink-400/40 transition">
-                        Programación
-                    </button>
-                    <button onclick="setFilter('Metodologías')" data-filter="Metodologías" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-purple-400/40 transition">
-                        Metodologías Ágiles
-                    </button>
+                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg font-mono text-xs bg-cyan-500/20 accent-cyan text-cyan-300 border border-cyan-400/50 font-bold transition">Todas (3)</button>
+                    <button onclick="setFilter('Cloud')" data-filter="Cloud" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-blue-400/40 transition">Cloud & AWS</button>
+                    <button onclick="setFilter('Desarrollo')" data-filter="Desarrollo" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-pink-400/40 transition">Programación</button>
+                    <button onclick="setFilter('Metodologías')" data-filter="Metodologías" class="filter-btn hud-btn px-3.5 py-1.5 rounded-lg font-mono text-xs bg-white/5 hud-text-sub text-slate-300 border border-white/10 hover:border-purple-400/40 transition">Metodologías Ágiles</button>
                 </div>
 
                 <div class="relative w-full md:w-72">
@@ -629,10 +408,7 @@
                 </div>
             </div>
 
-            <!-- Grid Uniforme de Certificados -->
-            <div id="certsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Se renderiza dinámicamente con JS -->
-            </div>
+            <div id="certsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </section>
 
         <!-- 5. STACK TECNOLÓGICO E IDIOMAS -->
@@ -642,124 +418,11 @@
                 <h2 id="stackHeading" class="font-display text-2xl sm:text-3xl font-bold hud-text-main text-white mt-1">Stack Tecnológico & Competencias</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Ciberresiliencia -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-rose-500 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center accent-rose text-rose-400">
-                            <i class="fa-solid fa-shield-virus text-lg"></i>
-                        </div>
-                        <h3 id="stackCat1" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Ciberresiliencia & Backup</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 accent-rose text-rose-200 border border-rose-400/35 font-semibold">PowerProtect Cyber Recovery</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 accent-rose text-rose-200 border border-rose-400/35 font-semibold">Dell Data Domain</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 accent-rose text-rose-200 border border-rose-400/35 font-semibold">CyberSense</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Dell NetWorker</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Dell APEX</span>
-                    </div>
-                </div>
-
-                <!-- Cloud & Virtualización -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-cyan-400 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center accent-cyan text-cyan-400">
-                            <i class="fa-solid fa-cloud text-lg"></i>
-                        </div>
-                        <h3 id="stackCat2" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Cloud & Contenedores</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 accent-cyan text-cyan-200 border border-cyan-400/35 font-semibold">AWS Certified</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 accent-cyan text-cyan-200 border border-cyan-400/35 font-semibold">EC2 / S3 / IAM / Route 53</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">VMware vSphere</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Docker</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Docker Compose</span>
-                    </div>
-                </div>
-
-                <!-- Sistemas Operativos & Automatización -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-blue-500 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-400/35 flex items-center justify-center accent-blue text-blue-400">
-                            <i class="fa-brands fa-linux text-lg"></i>
-                        </div>
-                        <h3 id="stackCat3" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Sistemas & Automatización</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 accent-blue text-blue-200 border border-blue-400/35 font-semibold">RHEL / CentOS</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 accent-blue text-blue-200 border border-blue-400/35 font-semibold">Ubuntu / Linux Mint</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Windows Server</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Bash Scripting</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Ansible & Satellite</span>
-                    </div>
-                </div>
-
-                <!-- Redes & Monitoreo -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-purple-500 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center accent-purple text-purple-400">
-                            <i class="fa-solid fa-diagram-project text-lg"></i>
-                        </div>
-                        <h3 id="stackCat4" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Redes, Seguridad & Monitoreo</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 accent-purple text-purple-200 border border-purple-400/35 font-semibold">FortiClient & Cisco VPN</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 accent-purple text-purple-200 border border-purple-400/35 font-semibold">Grafana & Zabbix</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Firewalls & Switches</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">InfluxDB / Netdata</span>
-                    </div>
-                </div>
-
-                <!-- Desarrollo, QA & Bases de Datos -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-pink-500 space-y-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-400/35 flex items-center justify-center accent-pink text-pink-400">
-                            <i class="fa-solid fa-code text-lg"></i>
-                        </div>
-                        <h3 id="stackCat5" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Código, Bases de Datos & QA</h3>
-                    </div>
-                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 accent-pink text-pink-200 border border-pink-400/35 font-semibold">Python</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 accent-pink text-pink-200 border border-pink-400/35 font-semibold">Apache JMeter & Postman</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">MySQL / MariaDB / Oracle</span>
-                        <span class="hud-btn px-2.5 py-1 rounded-lg bg-white/5 hud-text-sub text-slate-300 border border-white/10">Git / GitLab / Jenkins</span>
-                    </div>
-                </div>
-
-                <!-- Idiomas -->
-                <div class="glass-panel rounded-2xl p-6 border-t-2 border-t-emerald-400 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center accent-emerald text-emerald-400">
-                            <i class="fa-solid fa-language text-lg"></i>
-                        </div>
-                        <h3 id="stackCat6" class="font-display font-bold hud-text-main text-white text-sm tracking-wide">Idiomas</h3>
-                    </div>
-                    <div class="space-y-3 text-xs font-mono">
-                        <div>
-                            <div class="flex justify-between hud-text-sub text-slate-300 mb-1">
-                                <span id="langEsLabel">ESPAÑOL</span>
-                                <span id="langEsLevel" class="accent-cyan text-cyan-400 font-bold">NATIVO (100%)</span>
-                            </div>
-                            <div class="h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
-                                <div class="h-full w-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full"></div>
-                            </div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between hud-text-sub text-slate-300 mb-1">
-                                <span id="langEnLabel">INGLÉS TÉCNICO / PROFESIONAL</span>
-                                <span id="langEnLevel" class="accent-pink text-pink-400 font-bold">LECTURA 80% • ORAL 75%</span>
-                            </div>
-                            <div class="h-1.5 rounded-full bg-slate-500/20 overflow-hidden">
-                                <div class="h-full w-[78%] bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 rounded-full"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="skillsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </section>
     </main>
 
-    <!-- FOOTER COMPLETO CON TODOS TUS CANALES OFICIALES -->
+    <!-- FOOTER COMPLETO -->
     <footer class="site-header relative z-10 border-t border-white/10 backdrop-blur-md mt-16 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono text-[11px]">
@@ -802,12 +465,8 @@
                 <p id="modalIssuer" class="accent-cyan text-cyan-300 font-semibold text-xs sm:text-sm">Institución Emisora</p>
             </div>
 
-            <!-- Tarjeta Visual Oficial de Verificación -->
-            <div id="modalPreviewArea" class="sub-panel rounded-2xl border border-cyan-400/35 p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden">
-                <!-- Renderizado dinámico por JS -->
-            </div>
+            <div id="modalPreviewArea" class="sub-panel rounded-2xl border border-cyan-400/35 p-6 sm:p-8 flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden"></div>
 
-            <!-- Metadatos del certificado -->
             <div class="hud-card-soft grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono bg-white/[0.03] p-3.5 rounded-xl border border-white/10">
                 <div>
                     <span id="modalDateLabel" class="hud-text-muted text-slate-400 block">Fecha / Vigencia</span>
@@ -826,7 +485,6 @@
 
             <p id="modalDesc" class="hud-text-sub text-slate-300 text-xs sm:text-sm leading-relaxed"></p>
 
-            <!-- Controles de navegación entre certificados y cierre -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10 hud-divider">
                 <div class="flex items-center gap-2">
                     <button onclick="navigateCertModal(-1)" class="hud-btn px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hud-text-main text-slate-200 font-mono text-xs flex items-center gap-1.5 transition">
@@ -847,7 +505,7 @@
         </div>
     </div>
 
-    <!-- Lógica modular del portafolio -->
+    <script src="portfolio-data.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
